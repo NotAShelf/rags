@@ -329,6 +329,9 @@ static void on_authentication_cancelled(GCancellable *cancellable,
   GUtilsPolkitAgentPrivate *priv =
       gutils_polkit_agent_get_instance_private(agent);
 
+  // disconnecting from within the cancelled handler deadlocks
+  priv->cancellable_id = 0;
+
   if (priv->session != NULL) {
     polkit_agent_session_cancel(priv->session);
   }
